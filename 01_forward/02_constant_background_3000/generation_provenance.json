@@ -1,0 +1,24 @@
+{
+  "source_notebook": "local source notebook (not distributed)",
+  "source_notebook_sha256": "ac94ced8a77c0a5b1ac1d2719ce6a76401f68f1e09e92addcb7a4c0688f196e9",
+  "source_cell_index": 0,
+  "source_cell_sha256": "bcc8a70f75ea700bc8c94f608c7da9f47e45121061c2c0a866c53140662980fa",
+  "exact_file_sha256": "bcc8a70f75ea700bc8c94f608c7da9f47e45121061c2c0a866c53140662980fa",
+  "portable_file_sha256": "0a35a43076284e61f03cc8b5adfb960078a1986d29940ae19a7c221a55b0b097",
+  "portable_edits": [
+    {
+      "old": "N_MODELS = 3000",
+      "new": "N_MODELS = int(os.environ.get(\"DC3D_N_MODELS\", \"3000\"))"
+    },
+    {
+      "old": "OUT_ROOT = Path(\"./fwd_dcr_3d_outputs_1000_correct_1to3_anoms\")  # ✅保持不改（你原来这个）",
+      "new": "OUT_ROOT = Path(os.environ.get(\"DC3D_OUTPUT_ROOT\", \"./outputs/constant_background_3000\"))"
+    },
+    {
+      "old": "OVERWRITE = False",
+      "new": "OVERWRITE = os.environ.get(\"DC3D_OVERWRITE\", \"0\").strip().lower() in {\"1\", \"true\", \"yes\"}"
+    }
+  ],
+  "scientific_logic_changed": false,
+  "note": "Only dataset size, output directory, and overwrite assignments were made environment-variable driven. The forward physics, geometry, random model construction, seed schedule, and saved fields are unchanged."
+}

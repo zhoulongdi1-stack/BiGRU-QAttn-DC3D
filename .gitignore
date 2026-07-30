@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+data/
+outputs/
+logs/
+cache/
+predictions/
+*.pt
+*.pth
+*.ckpt
+*.log
+*.out
+*.err
+previews/
+figures/

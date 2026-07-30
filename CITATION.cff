@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying manuscript."
+title: "Terrain-Aware 3-D DC Resistivity Inversion with BiGRU-QAttn"
+type: software
+authors:
+  - family-names: Zhou
+    given-names: Longdi
+  - family-names: Wang
+    given-names: Haoran
+  - family-names: Yang
+    given-names: Xiaodong
+  - family-names: Wu
+    given-names: Xiaoping
+repository-code: "https://github.com/zhoulongdi1-stack/BiGRU-QAttn-DC3D"
+date-released: 2026-07-30
+version: 1.0.0
