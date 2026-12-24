@@ -23,6 +23,7 @@ experiments, field-transfer workflow, or plotting outputs.
   01_analytic_validation/       numerical-versus-analytic validation
   02_constant_background_3000/  3,000 constant-background sphere models
   03_random_medium_20000/       20,000 random-medium, six-family models
+  04_random_medium_64000/       64,000 models across eight topographies
 02_inversion/
   01_constant_background_training/
   02_random_medium_training/
@@ -105,6 +106,42 @@ After generation, run:
 python 01_forward/03_random_medium_20000/validate_dataset.py \
   --dataset-root data/random20000
 ```
+
+### 1.4 Multi-topography random-medium dataset (64,000 models)
+
+Run the first model from the repository root with Python 3.11. For this
+generator alone, the following packages suffice:
+
+```bash
+python -m pip install numpy scipy simpeg==0.25.0 discretize==0.12.0 pymatsolver
+python 01_forward/04_random_medium_64000/forward.py
+```
+
+Use `--start 8001` for the first T02 model, or `--start 1 --end 64000` for
+the full set. Both endpoints are inclusive. Each model has its own fixed
+seed, so ranges can run independently. Reruns skip existing model files.
+A full run requires substantial CPU time and several tens of GB of disk space.
+
+The catalog has 8,000 models per topography, in this order: meandering
+valley, straight valley, ridge, hill, basin, plain, terraces and rolling
+relief (T01–T08). Each block contains 1,000 realizations each of spheres,
+layers, blocks, plates, bars, checkerboards, faults and independent wavy
+layers, in that order.
+
+The solver uses a 3-D octree with a minimum cell size of 25 m and six
+dipole–dipole lines. Keep `electrodes.csv` beside the scripts. It records
+the electrode positions used in the simulations, including the choice of
+mesh face where nominal stations fall between cells.
+
+Output defaults to `data/random64000/<topography>/` (change the root with
+`--output`). Read the files with `numpy.load`:
+
+- `geometry.npz` stores active cell centers and volumes, surface coordinates,
+  line IDs and the 696 rows of A, B, M and N coordinates in survey order
+  (three coordinates per electrode, in meters).
+- Each `J2_*.npz` stores the seed, background and final active-cell
+  conductivities (`background_conductivity_active`, `conductivity_active`,
+  S/m) and 696 signed voltages (`dpred_con`, V) for a 1 A current.
 
 ## 2. BiGRU-QAttn inversion
 
