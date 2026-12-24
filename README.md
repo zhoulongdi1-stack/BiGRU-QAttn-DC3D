@@ -4,7 +4,7 @@ Compact forward-modelling and inversion code for the manuscript:
 
 > **Terrain-Aware Three-Dimensional DC Resistivity Inversion With BiGRU-QAttn Under Complex Subsurface Conditions**
 >
-> Longdi Zhou, Haoran Wang, Xiaodong Yang, and Xiaoping Wu
+> Longdi Zhou, Haoran Wang, Xiaodong Yang, Xiaoli Mi, and Xiaoping Wu
 
 This repository contains the two core, reproducible parts of the study:
 

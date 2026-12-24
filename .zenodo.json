@@ -1,0 +1,32 @@
+{
+  "title": "BiGRU-QAttn-DC3D: Forward modeling and terrain-aware 3-D DC resistivity inversion",
+  "upload_type": "software",
+  "description": "This release provides SimPEG forward modeling and BiGRU-QAttn inversion code for 3-D DC resistivity surveys. The new forward generator reproduces the model definitions and survey geometry for 64,000 random-medium cases, with 1,000 realizations for each combination of eight topographies and eight subsurface structures. The archive also includes the earlier 3,000-model and 20,000-model benchmarks and their training scripts. It contains source code and electrode coordinates. Generated model volumes, voltage datasets and trained weights are excluded. See LICENSE_PENDING.md for reuse terms.",
+  "creators": [
+    {
+      "name": "Zhou, Longdi"
+    },
+    {
+      "name": "Wang, Haoran"
+    },
+    {
+      "name": "Yang, Xiaodong"
+    },
+    {
+      "name": "Mi, Xiaoli"
+    },
+    {
+      "name": "Wu, Xiaoping"
+    }
+  ],
+  "version": "1.1.0",
+  "access_right": "open",
+  "license": "other-closed",
+  "keywords": [
+    "DC resistivity",
+    "3-D inversion",
+    "topography",
+    "SimPEG",
+    "BiGRU-QAttn"
+  ]
+}
